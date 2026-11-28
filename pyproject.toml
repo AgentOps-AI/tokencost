@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 include-package-data = true
 
 [tool.setuptools.package-data]
-tokencost = ["model_prices.json"]
+tokencost = ["model_prices.json", "py.typed"]
 
 [project]
 name = "tokencost"
