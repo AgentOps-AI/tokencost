@@ -93,6 +93,14 @@ def test_count_message_tokens_with_name(model, expected_output):
     assert count_message_tokens(MESSAGES_WITH_NAME, model) == expected_output
 
 
+@pytest.mark.parametrize("model", ["gpt-4o-mini", "gpt-4o-mini-2024-07-18"])
+def test_mini_prompt_cost_does_not_report_a_full_size_fallback(model, caplog):
+    cost = calculate_prompt_cost(MESSAGES_WITH_NAME, model)
+
+    assert cost == calculate_cost_by_tokens(17, model, "input")
+    assert "gpt-4o-2024-05-13" not in caplog.text
+
+
 def test_count_message_tokens_empty_input():
     """Empty input should raise a KeyError"""
     with pytest.raises(KeyError):

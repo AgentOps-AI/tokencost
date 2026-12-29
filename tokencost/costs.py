@@ -237,6 +237,8 @@ def count_message_tokens(messages: List[Dict[str, str]], model: str) -> int:
         "gpt-4-turbo-2024-04-09",
         "gpt-4o",
         "gpt-4o-2024-05-13",
+        "gpt-4o-mini",
+        "gpt-4o-mini-2024-07-18",
     } or model.startswith("o"):
         tokens_per_message = 3
         tokens_per_name = 1
